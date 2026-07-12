@@ -62,3 +62,9 @@ The project combines data analytics, machine learning, SQL integration, and Tabl
 
 ## Author
 B Sunanda
+
+---
+
+## Dashboard Preview
+
+![Healthcare Dashboard](outputs/dashboard.png)

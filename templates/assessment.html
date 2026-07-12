@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced Healthcare Assessment</title>
+
+    <style>
+
+        body {
+
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+
+            background-color: #1f4e79;
+            padding: 15px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+
+            color: white;
+            margin: 0;
+        }
+
+        .nav-links a {
+
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+
+            text-decoration: underline;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+
+            width: 85%;
+            margin: auto;
+            padding: 30px 0;
+        }
+
+        /* SECTION CARDS */
+
+        .section-card {
+
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section-card h2 {
+
+            color: #1f4e79;
+            margin-bottom: 20px;
+        }
+
+        /* GRID */
+
+        .form-grid {
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        input,
+        select {
+
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        /* BUTTON */
+
+        button {
+
+            margin-top: 20px;
+            padding: 15px 25px;
+            background-color: #1f4e79;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+
+            background-color: #163d5c;
+        }
+
+        /* RESULT BOXES */
+
+        .result-box {
+
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 6px solid orange;
+        }
+
+        .recommendation-box {
+
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 6px solid green;
+        }
+
+        .factor-box {
+
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 6px solid #2196f3;
+        }
+
+        ul {
+
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <h2>Healthcare Analytics System</h2>
+
+        <div class="nav-links">
+
+            <a href="/">Dashboard</a>
+
+            <a href="/assessment">Assessment</a>
+
+            <a href="/history">History</a>
+
+            <a href="/chatbot">AI Chatbot</a>
+
+            <a href="/about">About</a>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <form action="/predict" method="post">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="section-card">
+
+                <h2>Personal Information</h2>
+
+                <div class="form-grid">
+
+                    <input type="number"
+                           name="age"
+                           placeholder="Age"
+                           required>
+
+                    <select name="gender" required>
+
+                        <option value="">Select Gender</option>
+
+                        <option value="male">Male</option>
+
+                        <option value="female">Female</option>
+
+                    </select>
+
+                    <input type="number"
+                           name="height"
+                           placeholder="Height (cm)"
+                           required>
+
+                    <input type="number"
+                           name="weight"
+                           placeholder="Weight (kg)"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- LIFESTYLE ANALYSIS -->
+
+            <div class="section-card">
+
+                <h2>Lifestyle Analysis</h2>
+
+                <div class="form-grid">
+
+                    <select name="smoking">
+
+                        <option value="">Smoking Habit</option>
+
+                        <option value="yes">Yes</option>
+
+                        <option value="no">No</option>
+
+                    </select>
+
+                    <select name="alcohol">
+
+                        <option value="">Alcohol Consumption</option>
+
+                        <option value="frequent">Frequent</option>
+
+                        <option value="sometimes">Sometimes</option>
+
+                        <option value="never">Never</option>
+
+                    </select>
+
+                    <select name="exercise">
+
+                        <option value="">Exercise Frequency</option>
+
+                        <option value="regular">Regular</option>
+
+                        <option value="sometimes">Sometimes</option>
+
+                        <option value="none">Rarely/Never</option>
+
+                    </select>
+
+                    <select name="sleep">
+
+                        <option value="">Sleep Duration</option>
+
+                        <option value="good">7-8 Hours</option>
+
+                        <option value="average">5-6 Hours</option>
+
+                        <option value="poor">Less than 5 Hours</option>
+
+                    </select>
+
+                    <select name="stress">
+
+                        <option value="">Stress Level</option>
+
+                        <option value="high">High</option>
+
+                        <option value="moderate">Moderate</option>
+
+                        <option value="low">Low</option>
+
+                    </select>
+
+                    <select name="diet">
+
+                        <option value="">Diet Quality</option>
+
+                        <option value="healthy">Healthy</option>
+
+                        <option value="average">Average</option>
+
+                        <option value="poor">Poor</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- SYMPTOM ASSESSMENT -->
+
+            <div class="section-card">
+
+                <h2>Symptom Assessment</h2>
+
+                <div class="form-grid">
+
+                    <select name="chest_pain">
+
+                        <option value="">Chest Pain</option>
+
+                        <option value="severe">Severe</option>
+
+                        <option value="moderate">Moderate</option>
+
+                        <option value="mild">Mild</option>
+
+                        <option value="none">None</option>
+
+                    </select>
+
+                    <select name="fatigue">
+
+                        <option value="">Fatigue</option>
+
+                        <option value="yes">Yes</option>
+
+                        <option value="no">No</option>
+
+                    </select>
+
+                    <select name="breath_shortness">
+
+                        <option value="">Shortness of Breath</option>
+
+                        <option value="yes">Yes</option>
+
+                        <option value="no">No</option>
+
+                    </select>
+
+                    <select name="dizziness">
+
+                        <option value="">Dizziness</option>
+
+                        <option value="yes">Yes</option>
+
+                        <option value="no">No</option>
+
+                    </select>
+
+                    <select name="headache">
+
+                        <option value="">Frequent Headache</option>
+
+                        <option value="yes">Yes</option>
+
+                        <option value="no">No</option>
+
+                    </select>
+
+                    <select name="weakness">
+
+                        <option value="">Physical Weakness</option>
+
+                        <option value="yes">Yes</option>
+
+                        <option value="no">No</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- MEDICAL HISTORY -->
+
+            <div class="section-card">
+
+                <h2>Medical History</h2>
+
+                <div class="form-grid">
+
+                    <select name="bp">
+
+                        <option value="">High Blood Pressure</option>
+
+                        <option value="yes">Yes</option>
+
+                        <option value="no">No</option>
+
+                    </select>
+
+                    <select name="cholesterol">
+
+                        <option value="">High Cholesterol</option>
+
+                        <option value="yes">Yes</option>
+
+                        <option value="no">No</option>
+
+                    </select>
+
+                    <select name="diabetes">
+
+                        <option value="">Diabetes</option>
+
+                        <option value="yes">Yes</option>
+
+                        <option value="no">No</option>
+
+                    </select>
+
+                    <select name="family_history">
+
+                        <option value="">Family Heart Disease History</option>
+
+                        <option value="yes">Yes</option>
+
+                        <option value="no">No</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button type="submit">
+
+                Generate Health Intelligence Report
+
+            </button>
+
+        </form>
+
+        <!-- HEALTH SCORE -->
+
+        {% if health_score %}
+
+        <div class="result-box">
+
+            <h2>Overall Health Score</h2>
+
+            <h1 style="color: {{ risk_color }};">
+
+                {{ health_score }}/100
+
+            </h1>
+
+            <h3>BMI: {{ bmi }}</h3>
+
+            <br><br>
+
+            <div>
+
+                {{ gauge_graph | safe }}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <!-- HEALTH DASHBOARD -->
+
+        {% if bmi_status %}
+
+        <div class="section-card">
+
+            <h2>Health Intelligence Dashboard</h2>
+
+            <div class="form-grid">
+
+                <div class="factor-box">
+
+                    <h3>BMI Status</h3>
+
+                    <h2>{{ bmi_status }}</h2>
+
+                </div>
+
+                <div class="factor-box">
+
+                    <h3>Stress Analysis</h3>
+
+                    <h2>{{ stress_status }}</h2>
+
+                </div>
+
+                <div class="factor-box">
+
+                    <h3>Sleep Analysis</h3>
+
+                    <h2>{{ sleep_status }}</h2>
+
+                </div>
+
+                <div class="factor-box">
+
+                    <h3>Lifestyle Score</h3>
+
+                    <h2>{{ lifestyle_score }}/100</h2>
+
+                </div>
+
+                <div class="factor-box">
+
+                    <h3>Fitness Level</h3>
+
+                    <h2>{{ fitness_level }}</h2>
+
+                </div>
+
+                <div class="factor-box">
+
+                    <h3>Heart Risk Level</h3>
+
+                    <h2>{{ prediction_text }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <!-- HEALTH RESULT -->
+
+        {% if prediction_text %}
+
+        <div class="result-box">
+
+            <h2>Health Assessment Result</h2>
+
+            <p>
+
+                {{ prediction_text }}
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        <!-- DETECTED FACTORS -->
+
+        {% if detected_factors %}
+
+        <div class="factor-box">
+
+            <h2>Detected Risk Factors</h2>
+
+            <ul>
+
+                {% for factor in detected_factors %}
+
+                <li>{{ factor }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+        <!-- HEALTH INSIGHTS -->
+
+        {% if health_insights %}
+
+        <div class="section-card">
+
+            <h2>Personalized Health Insights</h2>
+
+            <ul>
+
+                {% for insight in health_insights %}
+
+                <li>{{ insight }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+        <!-- RECOMMENDATIONS -->
+
+        {% if recommendation %}
+
+        <div class="recommendation-box">
+
+            <h2>Personalized Recommendations</h2>
+
+            <p>
+
+                {{ recommendation }}
+
+            </p>
+
+            <br><br>
+
+            <a href="/download_report">
+
+                <button>
+
+                    Download Health Report PDF
+
+                </button>
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
